@@ -1,26 +1,18 @@
 def total_marks(marks):
-    total = 0
-    for mark in marks:
-        total += mark
-    return total
-
+    return sum(marks)
 
 def average_marks(marks):
     return total_marks(marks) / len(marks)
 
-
 def highest_marks(marks):
     return max(marks)
-
 
 def lowest_marks(marks):
     return min(marks)
 
-
 def percentage(marks_obtained, maximum_marks):
     percent = (marks_obtained / maximum_marks) * 100
     return percent
-
 
 def grade(percent, passed):
     if not passed:
@@ -40,14 +32,69 @@ def grade(percent, passed):
     else:
         return "F"
 
-
 def status(marks):
     return all(mark >= 33 for mark in marks)
 
+def get_student_name():
+    while True:
+        student_name = input("Write the name of Student: ").strip().title()
+
+        if not student_name:
+            print("Student Name Can't be Empty")
+            continue
+
+        if any(char.isdigit() for char in student_name):
+            print("Name Must not contain any Digits.")
+            continue
+
+        return student_name
+
+def get_subject_count():
+    while True:
+        try:
+            count = int(input("Enter the Number of Subjects: "))
+            if count > 0:
+                return count
+            print("Number of subjects must above 0.")
+        except ValueError:
+            print("Enter valid number of subjects.")
+    
+
+def get_marks(number_of_subjects):
+    subjects: dict[str, float] = {}
+
+    for i in range(number_of_subjects):
+        while True:
+            subject = input(f"Enter Subjects {i+1}: ").strip().title()
+            if not subject:
+                print("Subject Can't be Empty: ")
+                continue
+            if subject in subjects:
+                print("Subject Already Exists.")
+                continue
+            break
+
+        while True:
+            try:
+                marks = int(input("Enter Marks: "))
+                if 0 <= marks <=100:
+                    break
+                print("Enter the valid Whole Number between [0, 100].")
+            except ValueError:
+                print("Enter a Valid Number.")
+        subjects[subject] = marks
+    return subjects
 
 def main():
 
-    marks = [85, 72, 91, 68, 89]
+    student_name = get_student_name()
+    number_of_subjects = get_subject_count()
+    subjects = get_marks(number_of_subjects)
+    marks = list(subjects.values())
+
+    passing_marks = 33
+    failed_sub = [sub.title() for sub, marks in subjects.items() if marks < passing_marks]
+
     max_marks = len(marks) * 100
     obtained = total_marks(marks)
     average = average_marks(marks)
@@ -57,16 +104,27 @@ def main():
     passed = status(marks)
     final_grade = grade(percent, passed)
 
+    highest_sub_marks = max(subjects, key=lambda k:subjects[k])
+    lowest_sub_marks = min(subjects, key=lambda k: subjects[k])
+
     print("=========== RESULTS ===========")
-    print("Student Name = Vishwajeet Kumar")
-    print(f"Total Marks Obtained: {obtained}")
+    print(f"Student Name = {student_name}")
+
+    print("\n======= SUBJECT WISE MARKS =======")
+    for sub, mks in subjects.items():
+        print(f"{sub:<20} {mks}/100")
+    print("=====================================")
+
+    print(f"Total Marks Obtained: {obtained}/{max_marks}")
     print(f"Average Marks: {average:.2f}")
     print(f"Percentage Obtained: {percent:.2f}%")
-    print(f"Highest Marks Obtained: {highest}")
-    print(f"Lowest Marks Obtained: {lowest}")
+    print(f"Highest Marks Obtained: {highest_sub_marks}: ({highest})")
+    print(f"Lowest Marks Obtained: {lowest_sub_marks}: ({lowest})")
     print(f"Grade Obtained: {final_grade}")
+    if failed_sub:
+        print(f"Failed Subjects: {','.join(failed_sub)}")
+        print(f"Number of Failed Subjects: {len(failed_sub)}")
     print(f"Final Status: {'PASS' if passed else 'FAIL'}")
-
 
 if __name__ == "__main__":
     main()

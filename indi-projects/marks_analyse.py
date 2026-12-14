@@ -1,17 +1,19 @@
-def total_marks(marks):
+PASSING_MARKS = 33
+MAX_MARKS_PER_SUB = 100
+def total_marks(marks:list[int]) -> int:
     return sum(marks)
 
-def average_marks(marks):
+def average_marks(marks: list[int]) -> float:
     return total_marks(marks) / len(marks)
 
-def highest_marks(marks):
+def highest_marks(marks: list[int]) -> int:
     return max(marks)
 
-def lowest_marks(marks):
+def lowest_marks(marks: list[int]) -> int:
     return min(marks)
 
 def percentage(marks_obtained, maximum_marks):
-    percent = (marks_obtained / maximum_marks) * 100
+    percent = (marks_obtained / maximum_marks) * MAX_MARKS_PER_SUB
     return percent
 
 def grade(percent, passed):
@@ -32,7 +34,7 @@ def grade(percent, passed):
     else:
         return "F"
 
-def status(marks):
+def status(marks: list[int]) -> bool:
     return all(mark >= 33 for mark in marks)
 
 def get_student_name():
@@ -60,8 +62,8 @@ def get_subject_count():
             print("Enter valid number of subjects.")
     
 
-def get_marks(number_of_subjects):
-    subjects: dict[str, float] = {}
+def get_marks(number_of_subjects: int) -> dict[str, int]:
+    subjects: dict[str, int] = {}
 
     for i in range(number_of_subjects):
         while True:
@@ -77,9 +79,9 @@ def get_marks(number_of_subjects):
         while True:
             try:
                 marks = int(input("Enter Marks: "))
-                if 0 <= marks <=100:
+                if 0 <= marks <=MAX_MARKS_PER_SUB:
                     break
-                print("Enter the valid Whole Number between [0, 100].")
+                print("Enter the valid Whole Number between [0, MAX_MARKS_PER_SUB].")
             except ValueError:
                 print("Enter a Valid Number.")
         subjects[subject] = marks
@@ -92,10 +94,9 @@ def main():
     subjects = get_marks(number_of_subjects)
     marks = list(subjects.values())
 
-    passing_marks = 33
-    failed_sub = [sub.title() for sub, marks in subjects.items() if marks < passing_marks]
+    failed_sub = [sub.title() for sub, marks in subjects.items() if marks < PASSING_MARKS]
 
-    max_marks = len(marks) * 100
+    max_marks = len(marks) * MAX_MARKS_PER_SUB
     obtained = total_marks(marks)
     average = average_marks(marks)
     highest = highest_marks(marks)

@@ -1,20 +1,27 @@
 PASSING_MARKS = 33
 MAX_MARKS_PER_SUB = 100
-def total_marks(marks:list[int]) -> int:
+
+
+def total_marks(marks: list[int]) -> int:
     return sum(marks)
+
 
 def average_marks(marks: list[int]) -> float:
     return total_marks(marks) / len(marks)
 
+
 def highest_marks(marks: list[int]) -> int:
     return max(marks)
+
 
 def lowest_marks(marks: list[int]) -> int:
     return min(marks)
 
+
 def percentage(marks_obtained, maximum_marks):
-    percent = (marks_obtained / maximum_marks) * MAX_MARKS_PER_SUB
+    percent = (marks_obtained / maximum_marks) * 100
     return percent
+
 
 def grade(percent, passed):
     if not passed:
@@ -34,8 +41,10 @@ def grade(percent, passed):
     else:
         return "F"
 
+
 def status(marks: list[int]) -> bool:
-    return all(mark >= 33 for mark in marks)
+    return all(mark >= PASSING_MARKS for mark in marks)
+
 
 def get_student_name():
     while True:
@@ -51,6 +60,7 @@ def get_student_name():
 
         return student_name
 
+
 def get_subject_count():
     while True:
         try:
@@ -60,7 +70,7 @@ def get_subject_count():
             print("Number of subjects must above 0.")
         except ValueError:
             print("Enter valid number of subjects.")
-    
+
 
 def get_marks(number_of_subjects: int) -> dict[str, int]:
     subjects: dict[str, int] = {}
@@ -79,13 +89,14 @@ def get_marks(number_of_subjects: int) -> dict[str, int]:
         while True:
             try:
                 marks = int(input("Enter Marks: "))
-                if 0 <= marks <=MAX_MARKS_PER_SUB:
+                if 0 <= marks <= MAX_MARKS_PER_SUB:
                     break
-                print("Enter the valid Whole Number between [0, MAX_MARKS_PER_SUB].")
+                print("Enter the valid Whole Number between [0, 100].")
             except ValueError:
                 print("Enter a Valid Number.")
         subjects[subject] = marks
     return subjects
+
 
 def main():
 
@@ -94,7 +105,9 @@ def main():
     subjects = get_marks(number_of_subjects)
     marks = list(subjects.values())
 
-    failed_sub = [sub.title() for sub, marks in subjects.items() if marks < PASSING_MARKS]
+    failed_sub = [
+        sub.title() for sub, marks in subjects.items() if marks < PASSING_MARKS
+    ]
 
     max_marks = len(marks) * MAX_MARKS_PER_SUB
     obtained = total_marks(marks)
@@ -105,7 +118,7 @@ def main():
     passed = status(marks)
     final_grade = grade(percent, passed)
 
-    highest_sub_marks = max(subjects, key=lambda k:subjects[k])
+    highest_sub_marks = max(subjects, key=lambda k: subjects[k])
     lowest_sub_marks = min(subjects, key=lambda k: subjects[k])
 
     print("=========== RESULTS ===========")
@@ -126,6 +139,7 @@ def main():
         print(f"Failed Subjects: {','.join(failed_sub)}")
         print(f"Number of Failed Subjects: {len(failed_sub)}")
     print(f"Final Status: {'PASS' if passed else 'FAIL'}")
+
 
 if __name__ == "__main__":
     main()

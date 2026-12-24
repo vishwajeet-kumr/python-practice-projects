@@ -1,0 +1,22 @@
+words = [
+    "apple", "beach", "brain", "bread", "brush",
+    "chair", "chest", "chord", "click", "clock",
+    "cloud", "dance", "diary", "drink", "earth",
+    "feast", "field", "fruit", "glass", "grape",
+    "green", "ghost", "heart", "house", "juice",
+    "light", "lemon", "melon", "money", "music",
+    "night", "ocean", "party", "piano", "pilot",
+    "plane", "phone", "pizza", "plant", "radio",
+    "river", "robot", "shirt", "shoes", "smile",
+    "snake", "space", "spoon", "storm", "table",
+    "tiger", "toast", "touch", "train", "truck",
+    "voice", "water", "watch", "whale", "world",
+    "write", "youth", "zebra", "amber", "breeze",
+    "candle", "castle", "circle", "coffee", "copper",
+    "cotton", "desert", "dragon", "engine", "forest",
+    "garden", "hammer", "island", "jungle", "kettle",
+    "kitten", "ladder", "market", "mirror", "monkey",
+    "needle", "orange", "palace", "pencil", "pepper",
+    "pillow", "planet", "pocket", "purple", "rabbit",
+    "rocket", "shadow", "silver", "summer", "window"
+]
